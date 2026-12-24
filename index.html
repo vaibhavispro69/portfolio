@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaibhav Dharnekar — Frontend Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --surface-2: #1c1f27;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #e07a5f;
+      --accent-2: #81b29a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-2: #ede7dc;
+      --text: #181512;
+      --muted: #5c554e;
+      --border: rgba(24, 21, 18, 0.12);
+      --accent: #b85d3b;
+      --accent-2: #4f6d5a;
+      --shadow: 0 20px 45px rgba(24, 21, 18, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.94; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+    .hero-copy {
+      margin: 20px 0 28px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 58ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .stat strong {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+    }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      margin: 0;
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .project-thumb {
+      aspect-ratio: 16 / 9;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .thumb-viewtube {
+      background: radial-gradient(circle at 80% 20%, rgba(255, 0, 51, 0.35), transparent 55%),
+                  linear-gradient(145deg, #121318, #1f2430);
+      color: #f9fafb;
+    }
+    .thumb-kopi {
+      background: radial-gradient(circle at 75% 25%, rgba(184, 93, 59, 0.45), transparent 55%),
+                  linear-gradient(145deg, #241914, #3d2a20);
+      color: #f7f3ec;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+    }
+    .project-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .project-body h3 { margin: 0; font-family: 'Fraunces', serif; font-size: 1.45rem; }
+    .project-body p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .highlights {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
+    }
+    .project-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Capabilities */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .skill-box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .skill-box p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* Preview Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      width: min(1180px, 96vw);
+      height: min(88vh, 820px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .viewport-group { display: flex; gap: 6px; }
+    .iframe-wrap {
+      flex: 1;
+      background: #09090b;
+      display: flex;
+      justify-content: center;
+      overflow: auto;
+      padding: 12px;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      transition: width 0.25s ease;
+    }
+    iframe.mobile-view { width: 390px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero, .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Vaibhav Dharnekar</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:8px;">
+        <button id="themeBtn" class="btn" type="button" aria-label="Toggle theme">Theme</button>
+        <a href="#contact" class="btn btn-primary">Hire / Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div>
+        <div class="eyebrow">Frontend Developer · HTML · CSS · JS</div>
+        <h1>Crafting calm, interactive interfaces with zero-bloat craft.</h1>
+        <p class="hero-copy">
+          I build editorial web experiences, stateful client-side UIs, and responsive commerce layouts. Below are two complete interactive builds you can preview live right in your browser.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Featured Work</a>
+          <button id="copyEmailBtn" class="btn" type="button">Copy Email</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div style="font-size:0.8rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:0.12em;">Snapshot</div>
+        <p style="margin:8px 0 0;color:var(--muted);font-size:0.92rem;">
+          Focused on semantic markup, CSS design tokens, accessible modals, and client-side state.
+        </p>
+        <div class="stats">
+          <div class="stat"><strong>2</strong><span>Live Builds</span></div>
+          <div class="stat"><strong>0</strong><span>Frameworks</span></div>
+          <div class="stat"><strong>100%</strong><span>Responsive</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Featured Projects</h2>
+          <p class="section-sub">Click <strong>Live Preview</strong> to test each file inside an interactive frame.</p>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-thumb thumb-viewtube">
+            <span class="tag">01 · Interface Clone</span>
+            <div>
+              <div style="font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;">ViewTube</div>
+              <div style="font-size:0.88rem;opacity:0.82;">No-Video Editorial Feed &amp; Storyboard</div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Dark / Light Tokens</span>
+              <span class="tag">SVG Storyboards</span>
+              <span class="tag">Stateful Views</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>ViewTube — Editorial Interface Clone</h3>
+            <p>
+              A video-free discovery UI featuring sticky search, collapsible rail navigation, category chips, Shorts shelf, and a multi-frame storyboard modal.
+            </p>
+            <ul class="highlights">
+              <li>Live filtering across Home, Subscriptions, Library, Watch Later, Liked, and History.</li>
+              <li>Three-dot card menus with hide/restore, link copy, and toast feedback.</li>
+            </ul>
+            <div class="project-actions">
+              <button class="btn btn-primary" type="button" data-preview="viewtube">Live Preview</button>
+              <a class="btn" href="youtube_interface_clone_no_video.html" download>Download HTML</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb thumb-kopi">
+            <span class="tag">02 · Hospitality &amp; Commerce</span>
+            <div>
+              <div style="font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;">Kopi &amp; Hearth</div>
+              <div style="font-size:0.88rem;opacity:0.82;">Specialty Roastery, Menu &amp; Reservations</div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Filterable Menu</span>
+              <span class="tag">Order Bag Drawer</span>
+              <span class="tag">Canvas Embers</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>Kopi &amp; Hearth — Roastery &amp; Café</h3>
+            <p>
+              An editorial café storefront pairing espresso, pour-over, bakery, and Indian Classics with a slide-over pickup bag and dual booking flows.
+            </p>
+            <ul class="highlights">
+              <li>Category tabs, quantity steppers, subtotal/service calculation, and order confirmation.</li>
+              <li>Scroll parallax hero, intersection-observed reveals, and HTML5 canvas ambient motion.</li>
+            </ul>
+            <div class="project-actions">
+              <button class="btn btn-primary" type="button" data-preview="kopi">Live Preview</button>
+              <a class="btn" href="kopi_hearth_indian_classics_menu_update.html" download>Download HTML</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="capabilities" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Capabilities</h2>
+          <p class="section-sub">How these projects are engineered.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Design Systems &amp; Motion</h3>
+          <p>CSS custom properties, fluid grids, editorial typography, glassmorphic bars, and subtle scroll reveals.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Client-Side State</h3>
+          <p>Search/filter pipelines, drawers, modals, keyboard Escape handling, and deterministic UI updates.</p>
+        </div>
+        <div class="skill-box">
+          <h3>Accessible Interactions</h3>
+          <p>Semantic landmarks, ARIA roles, focus-friendly controls, and mobile-first responsive layouts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="contact-box">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px;">Open to Opportunities</div>
+          <h2 style="font-size:1.85rem;">Want a walkthrough of the code?</h2>
+          <p style="margin:6px 0 0;color:var(--muted);">Replace <code>vaibhav@example.com</code> with your real contact link before deploying.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="mailto:vaibhav@example.com" class="btn btn-primary">Email Me</a>
+          <button id="openFirstPreviewBtn" class="btn" type="button">Inspect ViewTube</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Vaibhav Dharnekar</span>
+      <span>Built with HTML, CSS &amp; Vanilla JS</span>
+    </div>
+  </footer>
+
+  <!-- Live Preview Modal -->
+  <div id="previewModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-panel">
+      <div class="modal-bar">
+        <strong id="previewTitle">Project Preview</strong>
+        <div class="viewport-group">
+          <button id="desktopViewBtn" class="btn" type="button">Desktop</button>
+          <button id="mobileViewBtn" class="btn" type="button">Mobile</button>
+          <button id="closePreviewBtn" class="btn btn-primary" type="button">Close</button>
+        </div>
+      </div>
+      <div class="iframe-wrap">
+        <iframe id="previewFrame" title="Live project preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const themeBtn = document.getElementById('themeBtn');
+      const toast = document.getElementById('toast');
+      const modal = document.getElementById('previewModal');
+      const frame = document.getElementById('previewFrame');
+      const titleEl = document.getElementById('previewTitle');
+
+      const FILE_MAP = {
+        viewtube: {
+          label: 'ViewTube — Editorial Interface Clone',
+          src: 'youtube_interface_clone_no_video.html'
+        },
+        kopi: {
+          label: 'Kopi & Hearth — Specialty Roastery & Café',
+          src: 'kopi_hearth_indian_classics_menu_update.html'
+        }
+      };
+
+      let toastTimer = null;
+      function notify(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        notify(`Switched to ${next} theme`);
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const email = 'vaibhav@example.com';
+        navigator.clipboard?.writeText(email).catch(() => {});
+        notify(`Copied ${email}`);
+      });
+
+      function openPreview(key) {
+        const item = FILE_MAP[key];
+        if (!item) return;
+        titleEl.textContent = item.label;
+        frame.classList.remove('mobile-view');
+        frame.src = item.src;
+        modal.classList.add('open');
+      }
+
+      document.querySelectorAll('[data-preview]').forEach((btn) => {
+        btn.addEventListener('click', () => openPreview(btn.dataset.preview));
+      });
+      document.getElementById('openFirstPreviewBtn').addEventListener('click', () => openPreview('viewtube'));
+
+      document.getElementById('desktopViewBtn').addEventListener('click', () => frame.classList.remove('mobile-view'));
+      document.getElementById('mobileViewBtn').addEventListener('click', () => frame.classList.add('mobile-view'));
+
+      function closePreview() {
+        modal.classList.remove('open');
+        frame.src = 'about:blank';
+      }
+      document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closePreview(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closePreview(); });
+    })();
+  </script>
+</body>
+</html>
